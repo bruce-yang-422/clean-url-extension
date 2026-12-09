@@ -97,7 +97,7 @@ Applied only on the listed domains, and never to URLs with credentials or non-st
 
 | Site | Rule |
 | --- | --- |
-| Shopee | Product URLs → `/product/<shop>/<item>`, categories → `c-cat.<id>`; removes `sp_atk` `xptdk` `publish_id` `uls_trackid` `incoming_source`, image selection `image_ids` and preselected variants `extraParams`; also drops the `entryPoint=ShopByPDP` context on shop pages. |
+| Shopee | Product URLs → `/product/<shop>/<item>`, categories → `c-cat.<id>`; removes `sp_atk` `xptdk` `publish_id` `uls_trackid` `incoming_source`, image selection `image_ids` and preselected variants `extraParams`; also drops the `entryPoint=ShopByPDP` context on shop pages; product pages also drop `gads_t_sig`, `mmp_pid`, and `exp_group=rollout`. |
 | momo | Removes known ad and search entry markers on product pages (`osm` `mdiv` `Area` `oid` `cid` `kw` in known formats); keeps campaign codes `lpn` and brand search filters. |
 | PChome 24h | Product pages `/prod/…` drop the entire query string (takes precedence over signature protection). |
 | Coupang | Product URLs → `/products/<id>`; removes variant, vendor and search attribution parameters. |

@@ -98,7 +98,7 @@ https://example.com/article?utm_source=x#intro:~:text=hello       →   https://
 
 | 網站 | 規則 |
 | --- | --- |
-| 蝦皮 | 商品網址縮短為 `/product/賣場ID/商品ID`，分類縮短為 `c-cat.分類ID`；移除 `sp_atk` `xptdk` `publish_id` `uls_trackid` `incoming_source`、圖片選取 `image_ids` 與規格預選 `extraParams`；從商品頁進入賣場的 `entryPoint=ShopByPDP` 脈絡也會移除。 |
+| 蝦皮 | 商品網址縮短為 `/product/賣場ID/商品ID`，分類縮短為 `c-cat.分類ID`；移除 `sp_atk` `xptdk` `publish_id` `uls_trackid` `incoming_source`、圖片選取 `image_ids` 與規格預選 `extraParams`；從商品頁進入賣場的 `entryPoint=ShopByPDP` 脈絡也會移除；商品頁也會移除 `gads_t_sig`、`mmp_pid` 與 `exp_group=rollout`。 |
 | momo | 商品頁移除廣告導流與搜尋入口版位（`osm` `mdiv` `Area` `oid` `cid` `kw` 等已知格式）；活動頁保留 `lpn`；品牌搜尋條件保留。 |
 | PChome 24h | 商品頁 `/prod/…` 移除全部查詢參數（優先於簽章保護）。 |
 | 酷澎 | 商品網址縮短為 `/products/商品ID`，移除規格、賣家與搜尋歸因參數。 |

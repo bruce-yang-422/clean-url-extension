@@ -222,7 +222,9 @@ export function cleanUrl(input) {
       || (name === "pagevalue" && value === coupangProduct[1])
       || (coupangSearch && ["sourcetype", "q", "categoryid"].includes(name))
       || (name === "redirect" && value === "landing"));
-    const shopeeSource = shopee && SHOPEE_TRACKING_PARAMETERS.has(name);
+    const shopeeAdSource = shopeeProduct && (name === "gads_t_sig" || name === "mmp_pid"
+      || (name === "exp_group" && value.toLowerCase() === "rollout"));
+    const shopeeSource = (shopee && SHOPEE_TRACKING_PARAMETERS.has(name)) || shopeeAdSource;
     const siteSource = siteRules.some(rule => rule.params.includes(name) || rule.prefixes?.some(prefix => name.startsWith(prefix)));
     const remove = tracking || shopeeSource || selection || shopContext || momoSource || coupangSource || siteSource;
     if (remove) result.removedCount++;
