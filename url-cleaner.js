@@ -212,7 +212,7 @@ export function cleanUrl(input) {
     const momoSearchSource = (momoArea && name === "area" && ["search", "category", "home", "index"].includes(value.toLowerCase()))
       || (momoNavigation && ((name === "oid" && /^\d+_\d+$/.test(value)) || (name === "cid" && value === "index")))
       || (momoFromSearch && name === "kw");
-    const momoSource = momoSearchSource || (momoCampaign && name === "mdiv") || (momoProduct && ((name === "osm" && /^Ad\d+$/i.test(value))
+    const momoSource = momoSearchSource || (momoCampaign && name === "mdiv") || (momoProduct && ((name === "osm" && /^(?:Ad\d+|Biggo)$/i.test(value))
       || (name === "content" && /^personallist\d+$/i.test(value))
       || (name === "mdiv" && momoEntry(value)) || (["cc1", "ectagnos"].includes(name) && value === "")));
     // 酷澎分享主商品，移除數字格式的規格／賣家 ID；未知值及無關參數仍保留。

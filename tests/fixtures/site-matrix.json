@@ -15,6 +15,8 @@
   ["momo／商品首頁橫幅來源", "https://www.momoshop.com.tw/product/123?Area=home&mdiv=100-bt_1_1-bt_1_1&oid=1_3&cid=index&ecTagNos=&kw=keep", "https://www.momoshop.com.tw/product/123?kw=keep", 5],
   ["momo／TP 商品分類入口", "https://www.momoshop.com.tw/TP/TP0000001/goodsDetail/TP00000010000001?mdiv=100&oid=1_3&cid=index&cc1=", "https://www.momoshop.com.tw/TP/TP0000001/goodsDetail/TP00000010000001", 4],
   ["momo／舊商品格式", "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=123&osm=Ad07", "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=123", 1],
+  ["momo／BigGo 導流", "https://www.momoshop.com.tw/product/123?osm=Biggo", "https://www.momoshop.com.tw/product/123", 1],
+  ["momo／購物台品號保留", "https://tv.momoshop.com.tw/goods.momo?i_code=123", "https://tv.momoshop.com.tw/goods.momo?i_code=123", 0],
   ["momo／品牌搜尋保留", "https://www.momoshop.com.tw/search/brand?searchType=1&brand=brand&brandNo=123&isBrandPage=1&serviceCode=MT04&_isFuzzy=0", "https://www.momoshop.com.tw/search/brand?searchType=1&brand=brand&brandNo=123&isBrandPage=1&serviceCode=MT04&_isFuzzy=0", 0],
   ["momo／活動代碼保留", "https://www.momoshop.com.tw/edm/cmmedm.jsp?lpn=campaign123&n=1&ctype=B&mdiv=banner&utm_source=line", "https://www.momoshop.com.tw/edm/cmmedm.jsp?lpn=campaign123&n=1&ctype=B", 2],
   ["momo／分類頁保留來源不誤判商品", "https://www.momoshop.com.tw/category/DgrpCategory.jsp?d_code=123&mdiv=100&utm_source=line", "https://www.momoshop.com.tw/category/DgrpCategory.jsp?d_code=123&mdiv=100", 1],
