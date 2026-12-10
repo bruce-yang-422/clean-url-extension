@@ -19,7 +19,7 @@ The project ships as a **Chrome/Edge extension** and an **offline-capable web ap
 
 **[Install extension](https://chromewebstore.google.com/detail/clean-url%EF%BD%9C%E4%B9%BE%E6%B7%A8%E9%80%A3%E7%B5%90/ecfnblelamnokaknaepkjbhbckmakkka)** ·
 **[Open web app](https://cleanlink.stack-base.com/)** ·
-**[Download](https://github.com/bruce-yang-422/clean-url-extension/releases)** ·
+**[Download v0.2.2 ZIP](https://github.com/bruce-yang-422/clean-url-extension/releases/download/v0.2.2/clean-url-extension-v0.2.2.zip)** ·
 **[Privacy policy](https://cleanlink.stack-base.com/privacy.html)**
 
 ```text
@@ -48,7 +48,7 @@ https://example.com/article?utm_source=x#intro:~:text=hello          →   https
 
 ### Install manually
 
-1. Download `clean-url-extension-v<version>.zip` from [Releases](https://github.com/bruce-yang-422/clean-url-extension/releases) and unzip it.
+1. Download [clean-url-extension-v0.2.2.zip](https://github.com/bruce-yang-422/clean-url-extension/releases/download/v0.2.2/clean-url-extension-v0.2.2.zip) and unzip it. See the [v0.2.2 release notes](https://github.com/bruce-yang-422/clean-url-extension/releases/tag/v0.2.2) for changes.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and select the unzipped folder that contains `manifest.json`.
 

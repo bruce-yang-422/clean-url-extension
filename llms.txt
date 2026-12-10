@@ -7,6 +7,8 @@
 - **官方網頁版（PWA）**：https://cleanlink.stack-base.com/
 - **Chrome／Edge 擴充功能**：https://chromewebstore.google.com/detail/clean-url%EF%BD%9C%E4%B9%BE%E6%B7%A8%E9%80%A3%E7%B5%90/ecfnblelamnokaknaepkjbhbckmakkka
 - **原始碼（MIT License）**：https://github.com/bruce-yang-422/clean-url-extension
+- **手動安裝 ZIP（v0.2.2）**：https://github.com/bruce-yang-422/clean-url-extension/releases/download/v0.2.2/clean-url-extension-v0.2.2.zip
+- **v0.2.2 發布說明**：https://github.com/bruce-yang-422/clean-url-extension/releases/tag/v0.2.2
 - **隱私權政策**：https://cleanlink.stack-base.com/privacy.html
 - **運作方式**：100% 本機 JavaScript 規則引擎，無後端伺服器、不傳送網址、不記錄歷史紀錄、無 Cookie、無第三方分析套件。
 - **介面語言**：網頁版為繁體中文；Chrome／Edge 擴充功能支援 7 種語言（繁體中文、簡體中文、英文、日文、韓文、西班牙文、法文）。

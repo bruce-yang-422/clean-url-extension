@@ -19,7 +19,7 @@ Clean URL 會移除網址中的追蹤參數，產生乾淨、簡短的連結供�
 
 **[安裝擴充功能](https://chromewebstore.google.com/detail/clean-url%EF%BD%9C%E4%B9%BE%E6%B7%A8%E9%80%A3%E7%B5%90/ecfnblelamnokaknaepkjbhbckmakkka)** ·
 **[開啟網頁版](https://cleanlink.stack-base.com/)** ·
-**[下載版本](https://github.com/bruce-yang-422/clean-url-extension/releases)** ·
+**[下載 v0.2.2 ZIP](https://github.com/bruce-yang-422/clean-url-extension/releases/download/v0.2.2/clean-url-extension-v0.2.2.zip)** ·
 **[隱私權政策](https://cleanlink.stack-base.com/privacy.html)**
 
 ```text
@@ -48,7 +48,7 @@ https://example.com/article?utm_source=x#intro:~:text=hello       →   https://
 
 ### 手動安裝
 
-1. 從 [Releases](https://github.com/bruce-yang-422/clean-url-extension/releases) 下載 `clean-url-extension-v版本.zip`，然後解壓縮。
+1. 下載 [clean-url-extension-v0.2.2.zip](https://github.com/bruce-yang-422/clean-url-extension/releases/download/v0.2.2/clean-url-extension-v0.2.2.zip) 並解壓縮。這一版的變更請見 [v0.2.2 發布說明](https://github.com/bruce-yang-422/clean-url-extension/releases/tag/v0.2.2)。
 2. 開啟 `chrome://extensions`（Edge 為 `edge://extensions`），啟用「開發人員模式」。
 3. 點選「載入未封裝項目」，選取解壓縮後含有 `manifest.json` 的資料夾。
 
