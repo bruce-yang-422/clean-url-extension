@@ -11,9 +11,11 @@ __pycache__/
 .browser-test-profile/
 artifacts/
 coverage/
-/browser-extension/dist/
-/browser-extension/release/
-Release/
+/browser-extension/dist/*
+!/browser-extension/dist/.gitkeep
+/browser-extension/release/*
+!/browser-extension/release/.gitkeep
+/Release/
 unpacked/
 web-dist/
 *.zip

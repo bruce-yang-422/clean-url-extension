@@ -52,6 +52,7 @@ async function inspectOutput(path) {
     const full = join(path, entry.name);
     within(dist, full);
     assert.ok(!entry.isSymbolicLink(), `Refusing output symlink: ${full}`);
+    if (path === dist && entry.name === ".gitkeep" && entry.isFile()) continue;
     if (entry.isDirectory()) await inspectOutput(full);
     else assert.ok(files.includes(relative(dist, full).split(sep).join("/")), `Unexpected file in extension dist: ${full}`);
   }
