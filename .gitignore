@@ -11,6 +11,8 @@ __pycache__/
 .browser-test-profile/
 artifacts/
 coverage/
+/browser-extension/dist/
+/browser-extension/release/
 Release/
 unpacked/
 web-dist/

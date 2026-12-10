@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sharedInput } from "../share-target.js";
+import { sharedInput } from "../web/js/share-target.js";
 
 const share = data => `#share=${encodeURIComponent(JSON.stringify(data))}`;
 test("分享接收支援網址、Android 文字與附帶標題的訊息", () => {

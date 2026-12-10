@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { LANGUAGES, pickLanguage, t } from "../i18n.js";
+import { LANGUAGES, pickLanguage, t } from "../browser-extension/src/i18n.js";
 
-const root = new URL("../", import.meta.url);
+const root = new URL("../browser-extension/src/", import.meta.url);
 const read = path => readFileSync(new URL(path, root), "utf8");
 
 test("介面語言對應", () => {
@@ -43,5 +43,5 @@ test("manifest 語系字串齊全", () => {
     const messages = JSON.parse(read(`_locales/${locale}/messages.json`));
     for (const key of used) assert.ok(messages[key]?.message, `${locale} 缺少 ${key}`);
   }
-  assert.equal(JSON.parse(read("package.json")).version, manifest.version);
+  assert.equal(JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version, manifest.version);
 });

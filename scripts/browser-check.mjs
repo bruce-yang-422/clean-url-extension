@@ -8,7 +8,7 @@ import { join, resolve, dirname, basename } from "node:path";
 import assert from "node:assert/strict";
 
 const root = resolve(import.meta.dirname, "..");
-const extensionRoot = process.env.EXTENSION_PATH ? resolve(process.env.EXTENSION_PATH) : root;
+const extensionRoot = process.env.EXTENSION_PATH ? resolve(process.env.EXTENSION_PATH) : join(root, "browser-extension", "dist");
 const browserPath = process.env.BROWSER_PATH;
 if (!browserPath) throw new Error("Set BROWSER_PATH to a Chromium executable.");
 const profile = await mkdtemp(join(tmpdir(), "clean-url-test-"));

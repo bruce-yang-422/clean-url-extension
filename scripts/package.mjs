@@ -6,14 +6,24 @@ import { resolve, dirname, join, relative, sep, isAbsolute } from "node:path";
 import { deflateRawSync } from "node:zlib";
 
 const root = resolve(import.meta.dirname, "..");
-const unpacked = join(root, "unpacked");
-const releases = join(root, "Release");
-const manifest = JSON.parse(await readFile(join(root, "manifest.json"), "utf8"));
+const extension = join(root, "browser-extension");
+const sourceRoot = join(extension, "src");
+const dist = join(extension, "dist");
+const releases = join(extension, "release");
+const shared = new Map([
+  ["url-cleaner.js", "shared/url-cleaner.js"],
+  ["icons/icon-32.png", "icons/icon-32.png"],
+  ["icons/icon-128.png", "icons/icon-128.png"],
+]);
+for (const path of [extension, sourceRoot]) {
+  assert.ok((await lstat(path)).isDirectory(), `Expected a regular directory: ${path}`);
+}
+const manifest = JSON.parse(await readFile(join(sourceRoot, "manifest.json"), "utf8"));
 const metadata = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 assert.equal(manifest.version, metadata.version, "Manifest/package versions must match");
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 // 語系檔依 _locales 目錄實際內容加入，並確認預設語系存在。
-const locales = (await readdir(join(root, "_locales"), { withFileTypes: true }))
+const locales = (await readdir(join(sourceRoot, "_locales"), { withFileTypes: true }))
   .filter(entry => entry.isDirectory()).map(entry => `_locales/${entry.name}/messages.json`);
 assert.ok(locales.includes(`_locales/${manifest.default_locale}/messages.json`), "Default locale is missing");
 const files = [...new Set([
@@ -30,29 +40,30 @@ function within(parent, child) {
   assert.ok(!tail.includes(":"));
 }
 async function plainDirectory(path) {
-  assert.equal(dirname(resolve(path)), root);
+  assert.equal(dirname(resolve(path)), extension);
   try { assert.ok(!(await lstat(path)).isSymbolicLink(), `Refusing symlink: ${path}`); }
   catch (error) { if (error.code !== "ENOENT") throw error; }
   await mkdir(path, { recursive: true });
 }
-await plainDirectory(unpacked);
+await plainDirectory(dist);
 await plainDirectory(releases);
 async function inspectOutput(path) {
   for (const entry of await readdir(path, { withFileTypes: true })) {
     const full = join(path, entry.name);
-    within(unpacked, full);
+    within(dist, full);
     assert.ok(!entry.isSymbolicLink(), `Refusing output symlink: ${full}`);
     if (entry.isDirectory()) await inspectOutput(full);
-    else assert.ok(files.includes(relative(unpacked, full).split(sep).join("/")), `Unexpected file in unpacked: ${full}`);
+    else assert.ok(files.includes(relative(dist, full).split(sep).join("/")), `Unexpected file in extension dist: ${full}`);
   }
 }
-await inspectOutput(unpacked);
+await inspectOutput(dist);
 const assets = [];
 for (const name of files) {
-  const source = resolve(root, name);
-  const destination = resolve(unpacked, name);
-  within(root, source);
-  within(unpacked, destination);
+  const parent = shared.has(name) ? root : sourceRoot;
+  const source = resolve(parent, shared.get(name) ?? name);
+  const destination = resolve(dist, name);
+  within(parent, source);
+  within(dist, destination);
   assert.ok((await lstat(source)).isFile(), `Missing regular source file: ${name}`);
   const data = await readFile(source);
   await mkdir(dirname(destination), { recursive: true });
@@ -112,7 +123,7 @@ try {
   await writeFile(temporary, Buffer.concat([...local, directory, end]), { flag: "wx" });
   await rename(temporary, archive);
 } catch (error) {
-  // This exact temporary filename is always inside the checked Release path.
+  // This exact temporary filename is always inside the checked release path.
   if (error.code !== "EEXIST") await unlink(temporary).catch(() => {});
   throw error;
 }
@@ -129,4 +140,4 @@ for (const entry of await readdir(releases, { withFileTypes: true })) {
     await unlink(previous);
   }
 }
-console.log(`Packaged v${manifest.version}: ${assets.length} runtime files in unpacked/ and Release/${filename}`);
+console.log(`Packaged v${manifest.version}: ${assets.length} runtime files in browser-extension/dist/ and browser-extension/release/${filename}`);

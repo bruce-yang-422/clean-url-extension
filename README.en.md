@@ -1,4 +1,4 @@
-![Clean URL — remove tracking parameters and share clean links locally](store-assets/readme-banner.png)
+![Clean URL — remove tracking parameters and share clean links locally](browser-extension/store-assets/readme-banner.png)
 
 # Clean URL｜乾淨連結
 
@@ -70,7 +70,7 @@ The UI follows Chrome's display language (`chrome://settings/languages`); restar
 
 ## Cleaning rules
 
-All rules live in [`url-cleaner.js`](url-cleaner.js), shared by the extension and the web app.
+All rules live in [`url-cleaner.js`](shared/url-cleaner.js), shared by the extension and the web app.
 
 ### General rules
 
@@ -137,7 +137,7 @@ Requires Node.js 22 or later. There are no third-party dependencies and no build
 | --- | --- |
 | `npm test` | Run unit and site-matrix tests. |
 | `npm run check` | Syntax-check every script. |
-| `npm run package` | Run checks and tests, then build `unpacked/` and `Release/clean-url-extension-v<version>.zip` and delete older ZIPs. Never pushes or publishes. |
+| `npm run package` | Run checks and tests, then build `browser-extension/dist/` and `browser-extension/release/clean-url-extension-v<version>.zip` and delete older ZIPs. Never pushes or publishes. |
 | `npm run build:web` | Build the static web app into `web-dist/`. |
 | `npm run test:web` | Test the web app in a real browser. Run `build:web` first. |
 
@@ -156,7 +156,7 @@ The extension browser test [`scripts/browser-check.mjs`](scripts/browser-check.m
 
 ```powershell
 $env:BROWSER_PATH = 'C:\path\to\chromium\chrome.exe'
-$env:EXTENSION_PATH = (Resolve-Path unpacked).Path
+$env:EXTENSION_PATH = (Resolve-Path browser-extension/dist).Path
 node scripts/browser-check.mjs
 ```
 
@@ -174,19 +174,17 @@ GitHub Pages serves the root of `main` (Settings → Pages → Deploy from a bra
 ### Project structure
 
 ```text
-├── url-cleaner.js                 Shared cleaning core (extension and web app)
-├── manifest.json                  Extension manifest
-├── popup.html / .css / .js        Extension popup
-├── background.js                  Context menu (service worker)
-├── offscreen.html / .js           Clipboard writer for the context menu
-├── i18n.js, _locales/             UI strings in 7 languages
-├── index.html, web.css, web.js    Web app
-├── manifest.webmanifest, sw.js    PWA manifest and offline cache
-├── share-target.js                Share-target parser
-├── privacy.html, PRIVACY.md       Privacy policy
-├── RULES_UPDATE_SOP.md            Cleaning-rule update process (Traditional Chinese)
-├── icons/                         Icons (source: clean-url.ico)
-├── store-assets/                  Store promo images and localized screenshots
+├── browser-extension/
+│   ├── src/                       Manifest, popup, background, locales and extension icons
+│   ├── dist/                      Built extension for loading in the browser
+│   ├── release/                   Release ZIPs
+│   └── store-assets/              Store badge, promo images and localized screenshots
+├── docs/                          Privacy policy and rule update SOP
+├── shared/url-cleaner.js          Shared URL cleaning core
+├── index.html, privacy.html       Website entry pages
+├── web/                           Website JS, CSS and PWA manifest
+├── sw.js                          Root-scoped offline cache and share target
+├── icons/                         Web app and shared icons
 ├── scripts/                       Packaging, build and browser tests
 └── tests/                         Automated tests
 ```
@@ -194,7 +192,7 @@ GitHub Pages serves the root of `main` (Settings → Pages → Deploy from a bra
 ## Getting help & contributing
 
 - **Report a problem or suggest a rule**: open an [issue](https://github.com/bruce-yang-422/clean-url-extension/issues) with the original URL and the result you expected. Replace personal identifiers, tokens and other sensitive values with fake ones first.
-- **Add or change a cleaning rule**: read the [rule update SOP](RULES_UPDATE_SOP.md) (in Traditional Chinese) first. Each rule needs test cases for what should be removed and what should be kept, and must pass `npm run check` and `npm test` before you submit it.
+- **Add or change a cleaning rule**: read the [rule update SOP](docs/rules-update-sop.md) (in Traditional Chinese) first. Each rule needs test cases for what should be removed and what should be kept, and must pass `npm run check` and `npm test` before you submit it.
 - **Changelog**: see [Releases](https://github.com/bruce-yang-422/clean-url-extension/releases) for the changes in each version.
 
 Clean URL is developed and maintained by [Bruce Yang](https://github.com/bruce-yang-422).

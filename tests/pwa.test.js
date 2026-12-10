@@ -26,8 +26,9 @@ function worker({ offline = false } = {}) {
 }
 
 test("PWA manifest 使用相對路徑以支援 Pages 子目錄", () => {
-  const manifest = JSON.parse(readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
-  const base = "https://example.test/clean-url-extension/manifest.webmanifest";
+  const manifestUrl = new URL("../web/manifest.webmanifest", import.meta.url);
+  const manifest = JSON.parse(readFileSync(manifestUrl, "utf8"));
+  const base = "https://example.test/clean-url-extension/web/manifest.webmanifest";
   assert.equal(new URL(manifest.start_url, base).pathname, "/clean-url-extension/");
   assert.equal(new URL(manifest.scope, base).pathname, "/clean-url-extension/");
   assert.equal(new URL(manifest.id, base).pathname, "/clean-url-extension/");
@@ -35,7 +36,7 @@ test("PWA manifest 使用相對路徑以支援 Pages 子目錄", () => {
   assert.equal(manifest.share_target.method, "POST");
   assert.equal(new URL(manifest.share_target.action, base).pathname, "/clean-url-extension/share-target");
   for (const icon of manifest.icons) {
-    const data = readFileSync(new URL(`../${icon.src}`, import.meta.url));
+    const data = readFileSync(new URL(icon.src, manifestUrl));
     const [width, height] = icon.sizes.split("x").map(Number);
     assert.equal(data.readUInt32BE(16), width);
     assert.equal(data.readUInt32BE(20), height);
@@ -47,7 +48,7 @@ test("離線殼層只快取目前 Pages 專案", async () => {
   await new Promise((resolve, reject) => handlers.get("install")({ waitUntil: promise => promise.then(resolve, reject) }));
   assert.ok(entries.has("https://example.test/clean-url-extension/index.html"));
   assert.ok(entries.has("https://example.test/clean-url-extension/privacy.html"));
-  assert.ok(entries.has("https://example.test/clean-url-extension/url-cleaner.js"));
+  assert.ok(entries.has("https://example.test/clean-url-extension/shared/url-cleaner.js"));
   assert.ok([...entries.keys()].every(url => url.startsWith("https://example.test/clean-url-extension/")));
 });
 
@@ -69,7 +70,7 @@ test("外部連結與含 query 的網址不被 service worker 快取", () => {
 test("完全離線時可讀取已快取的清理核心", async () => {
   const { handlers } = worker({ offline: true });
   await new Promise((resolve, reject) => handlers.get("install")({ waitUntil: promise => promise.then(resolve, reject) }));
-  const response = await new Promise(resolve => handlers.get("fetch")({ request: new Request("https://example.test/clean-url-extension/url-cleaner.js"), respondWith: resolve }));
+  const response = await new Promise(resolve => handlers.get("fetch")({ request: new Request("https://example.test/clean-url-extension/shared/url-cleaner.js"), respondWith: resolve }));
   assert.equal(response.status, 200);
   assert.equal(await response.text(), "app-shell");
 });

@@ -1,4 +1,4 @@
-![Clean URL｜乾淨連結：移除追蹤參數，在本機分享乾淨連結](store-assets/readme-banner.png)
+![Clean URL｜乾淨連結：移除追蹤參數，在本機分享乾淨連結](browser-extension/store-assets/readme-banner.png)
 
 # Clean URL｜乾淨連結
 
@@ -70,7 +70,7 @@ https://example.com/article?utm_source=x#intro:~:text=hello       →   https://
 
 ## 清理規則
 
-所有規則集中在 [`url-cleaner.js`](url-cleaner.js)，擴充功能與網頁版共用。
+所有規則集中在 [`url-cleaner.js`](shared/url-cleaner.js)，擴充功能與網頁版共用。
 
 ### 通用規則
 
@@ -137,7 +137,7 @@ PTT、Dcard 等其他網站套用通用規則。
 | --- | --- |
 | `npm test` | 執行單元測試與網站矩陣測試。 |
 | `npm run check` | 檢查所有腳本的語法。 |
-| `npm run package` | 先執行檢查與測試，再產生 `unpacked/` 與 `Release/clean-url-extension-v版本.zip`，並刪除舊版 ZIP。不會推送或發布。 |
+| `npm run package` | 先執行檢查與測試，再產生 `browser-extension/dist/` 與 `browser-extension/release/clean-url-extension-v版本.zip`，並刪除舊版 ZIP。不會推送或發布。 |
 | `npm run build:web` | 將網頁版靜態檔輸出到 `web-dist/`。 |
 | `npm run test:web` | 以真實瀏覽器測試網頁版，需先執行 `build:web`。 |
 
@@ -156,7 +156,7 @@ $env:WEB_BASE_PATH = '/'; npm run test:web   # 自訂網域根路徑
 
 ```powershell
 $env:BROWSER_PATH = 'C:\path\to\chromium\chrome.exe'
-$env:EXTENSION_PATH = (Resolve-Path unpacked).Path
+$env:EXTENSION_PATH = (Resolve-Path browser-extension/dist).Path
 node scripts/browser-check.mjs
 ```
 
@@ -174,19 +174,17 @@ GitHub Pages 從 `main` 分支的根目錄發布（Settings → Pages → Deploy
 ### 專案結構
 
 ```text
-├── url-cleaner.js                 清理核心（擴充功能與網頁版共用）
-├── manifest.json                  擴充功能設定
-├── popup.html / .css / .js        擴充功能彈窗
-├── background.js                  右鍵選單（Service Worker）
-├── offscreen.html / .js           右鍵選單的剪貼簿寫入
-├── i18n.js, _locales/             7 種語言的介面文字
-├── index.html, web.css, web.js    網頁版
-├── manifest.webmanifest, sw.js    PWA 設定與離線快取
-├── share-target.js                分享接收解析
-├── privacy.html, PRIVACY.md       隱私權政策
-├── RULES_UPDATE_SOP.md            清理規則更新流程
-├── icons/                         圖示（原稿為 clean-url.ico）
-├── store-assets/                  商店宣傳圖與多語系截圖
+├── browser-extension/
+│   ├── src/                       Manifest、彈窗、背景程式、語系與專用圖示
+│   ├── dist/                      建置後供瀏覽器載入的擴充功能
+│   ├── release/                   發布用 ZIP
+│   └── store-assets/              商店徽章、宣傳圖與多語系截圖
+├── docs/                          隱私權政策與規則更新 SOP
+├── shared/url-cleaner.js          共用網址清理核心
+├── index.html, privacy.html       網站頁面入口
+├── web/                           網頁 JS、CSS 與 PWA manifest
+├── sw.js                          網站根範圍的離線快取與分享接收
+├── icons/                         網頁版與共用圖示
 ├── scripts/                       打包、建置與瀏覽器測試
 └── tests/                         自動化測試
 ```
@@ -194,7 +192,7 @@ GitHub Pages 從 `main` 分支的根目錄發布（Settings → Pages → Deploy
 ## 問題回報與貢獻
 
 - **回報問題或建議規則**：請到 [Issues](https://github.com/bruce-yang-422/clean-url-extension/issues) 提出，並附上原始網址與預期結果。請先把個人識別碼、權杖等敏感資料換成假值。
-- **新增或調整清理規則**：請先閱讀 [清理規則更新 SOP](RULES_UPDATE_SOP.md)。每條規則都要附上應清理與應保留的測試案例，並在送出前通過 `npm run check` 與 `npm test`。
+- **新增或調整清理規則**：請先閱讀 [清理規則更新 SOP](docs/rules-update-sop.md)。每條規則都要附上應清理與應保留的測試案例，並在送出前通過 `npm run check` 與 `npm test`。
 - **版本紀錄**：各版變更請見 [Releases](https://github.com/bruce-yang-422/clean-url-extension/releases)。
 
 本專案由 [Bruce Yang](https://github.com/bruce-yang-422) 開發與維護。

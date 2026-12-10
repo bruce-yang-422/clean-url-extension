@@ -1,4 +1,4 @@
-import { cleanUrl } from "./url-cleaner.js";
+import { cleanUrl } from "../../shared/url-cleaner.js";
 import { sharedInput } from "./share-target.js";
 
 const input = document.getElementById("url-input");
@@ -102,7 +102,7 @@ window.addEventListener("offline", connectionState);
 connectionState();
 // 僅快取應用程式介面；輸入網址不會成為網路請求或快取項目。
 if ("serviceWorker" in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register(new URL("./sw.js", import.meta.url), { scope: "./" })
+  navigator.serviceWorker.register(new URL("../../sw.js", import.meta.url))
     .then(() => navigator.serviceWorker.ready)
     .then(() => { offlineReady = true; connectionState(); })
     .catch(() => { offlineLabel.textContent = "離線準備未完成，請連線重試"; });
@@ -112,7 +112,7 @@ const shareMarker = document.querySelector('meta[name="clean-url-share"]');
 const shared = sharedInput(shareMarker ? `#share=${shareMarker.content}` : location.hash);
 if (shared !== null) {
   // 解析後清除分享片段與暫存標記，避免資料留在目前網址或頁面中。
-  history.replaceState(null, "", shareMarker ? new URL("./", import.meta.url).pathname : location.pathname + location.search);
+  history.replaceState(null, "", shareMarker ? new URL("../../", import.meta.url).pathname : location.pathname + location.search);
   shareMarker?.remove();
   input.value = shared;
 }

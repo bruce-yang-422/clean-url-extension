@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanUrl } from "../url-cleaner.js";
+import { cleanUrl } from "../shared/url-cleaner.js";
 
 // All identifiers and values below are synthetic fixtures.
 const cases = [

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanUrl } from "../url-cleaner.js";
+import { cleanUrl } from "../shared/url-cleaner.js";
 
 const matrix = JSON.parse(readFileSync(new URL("./fixtures/site-matrix.json", import.meta.url), "utf8"));
 // This common campaign suffix is applied to every page type, independently

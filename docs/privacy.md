@@ -2,7 +2,7 @@
 
 最後更新日期：2026 年 11 月 16 日。
 
-適用於瀏覽器擴充功能、網頁版與 PWA。三個版本共用同一份[完整隱私權政策](https://cleanlink.stack-base.com/privacy.html)，原始檔為 [privacy.html](privacy.html)。
+適用於瀏覽器擴充功能、網頁版與 PWA。三個版本共用同一份[完整隱私權政策](https://cleanlink.stack-base.com/privacy.html)，原始檔為 [privacy.html](../privacy.html)。
 
 網址清理完全在本機進行，不收集或上傳輸入內容，不保留清理紀錄。擴充功能的 `activeTab` 權限僅用於主動開啟彈窗時讀取目前分頁網址；`contextMenus` 僅在點選右鍵選單項目時讀取該頁面或該連結的網址；`clipboardWrite` 與 `offscreen` 僅用於按下複製時寫入結果，不讀取剪貼簿既有內容。
 
