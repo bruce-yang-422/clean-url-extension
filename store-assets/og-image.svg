@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title og-desc">
+  <title id="og-title">Clean URL｜乾淨連結 — 免費網址清理工具</title>
+  <desc id="og-desc">一鍵移除 UTM 等追蹤參數，自動整理蝦皮、momo、PChome、YouTube、Instagram、Threads 等連結，完全在本機處理、可離線使用。</desc>
+  <defs>
+    <radialGradient id="bg-glow-tl" cx="12%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#c9f1e4" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#fffef7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-glow-br" cx="88%" cy="86%" r="56%">
+      <stop offset="0%" stop-color="#b8ecd9" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#fffef7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ec4a5"/>
+      <stop offset="75%" stop-color="#2ec4a5" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#2ec4a5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card-mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edf9f4"/>
+      <stop offset="100%" stop-color="#dff4ec"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1d3c30" flood-opacity="0.08"/>
+    </filter>
+    <filter id="pill-shadow" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1d3c30" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Base warm paper background -->
+  <rect width="1200" height="630" fill="#fffef7"/>
+  <rect width="1200" height="630" fill="url(#bg-glow-tl)"/>
+  <rect width="1200" height="630" fill="url(#bg-glow-br)"/>
+
+  <!-- Subtle decorative organic corner waves -->
+  <path d="M0 0 H310 C220 55 155 110 0 135 Z" fill="#d3f3e7" opacity="0.55"/>
+  <path d="M1200 630 H860 C960 570 1070 535 1200 470 Z" fill="#cceee2" opacity="0.6"/>
+  <path d="M0 510 C95 520 185 565 265 630 H0 Z" fill="#dff5ec" opacity="0.5"/>
+
+  <!-- Subtle outer frame -->
+  <rect x="24" y="24" width="1152" height="582" rx="28" fill="none" stroke="#e2ece5" stroke-width="1.5"/>
+
+  <!-- LEFT COLUMN: Brand identity & value proposition -->
+  <g transform="translate(72, 72)">
+    <!-- App icon badge (matching pwa-512.png) -->
+    <g filter="url(#pill-shadow)">
+      <rect x="0" y="0" width="66" height="66" rx="18" fill="#e8f6f1" stroke="#c8e7db" stroke-width="1.5"/>
+      <g transform="translate(33, 33) rotate(-45)" fill="none" stroke="#0d7a6f" stroke-width="5.8" stroke-linecap="round">
+        <path d="M-20 0 A9 9 0 0 1 -11 -9 H-3 A9 9 0 0 1 6 0" transform="translate(-2, 0)"/>
+        <path d="M-6 0 A9 9 0 0 0 3 9 H11 A9 9 0 0 0 20 0" transform="translate(2, 0)"/>
+        <path d="M-20 0 A9 9 0 0 0 -11 9 H-6" transform="translate(-2, 0)"/>
+        <path d="M6 -9 H11 A9 9 0 0 1 20 0" transform="translate(2, 0)"/>
+        <line x1="-7" y1="0" x2="7" y2="0"/>
+      </g>
+    </g>
+
+    <!-- Status eyebrow pill -->
+    <g transform="translate(84, 15)">
+      <rect x="0" y="0" width="268" height="36" rx="18" fill="#ffffff" fill-opacity="0.88" stroke="#d5e8df" stroke-width="1.2"/>
+      <circle cx="20" cy="18" r="5" fill="#2ec4a5"/>
+      <text x="36" y="23" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#2f6657" letter-spacing="0.6">本機處理 · 離線可用 · 免費開源</text>
+    </g>
+
+    <!-- Main brand title -->
+    <text x="0" y="156" font-family="'Segoe UI', 'Microsoft JhengHei', system-ui, sans-serif" font-size="68" font-weight="800" fill="#143a2e" letter-spacing="-2">Clean URL</text>
+
+    <!-- Subtle mint underline -->
+    <path d="M4 176 Q145 166 296 176" fill="none" stroke="url(#accent-line)" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Chinese brand subtitle -->
+    <g transform="translate(0, 200)">
+      <rect x="2" y="4" width="5" height="34" rx="2.5" fill="#2ec4a5"/>
+      <text x="20" y="34" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="36" font-weight="700" fill="#158870" letter-spacing="2">乾淨連結</text>
+    </g>
+
+    <!-- Value proposition copy -->
+    <text x="2" y="294" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="24" font-weight="700" fill="#2d3c35">一鍵移除 UTM 與各平台追蹤參數</text>
+    <text x="2" y="330" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="20" font-weight="400" fill="#5e7167">自動整理購物與社群連結，只留下真正重要的內容。</text>
+
+    <!-- Trust badges row -->
+    <g transform="translate(0, 366)" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="14.5" font-weight="600" fill="#355d4f">
+      <g>
+        <rect x="0" y="0" width="132" height="36" rx="10" fill="#eaf6f1" stroke="#cde7dc" stroke-width="1"/>
+        <path d="M16 18 L21 23 L30 13" fill="none" stroke="#159980" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="39" y="23">不傳送網址</text>
+      </g>
+      <g transform="translate(144, 0)">
+        <rect x="0" y="0" width="132" height="36" rx="10" fill="#eaf6f1" stroke="#cde7dc" stroke-width="1"/>
+        <path d="M16 18 L21 23 L30 13" fill="none" stroke="#159980" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="39" y="23">不保留紀錄</text>
+      </g>
+      <g transform="translate(288, 0)">
+        <rect x="0" y="0" width="166" height="36" rx="10" fill="#eaf6f1" stroke="#cde7dc" stroke-width="1"/>
+        <path d="M16 18 L21 23 L30 13" fill="none" stroke="#159980" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="39" y="23">PWA ＋ 擴充功能</text>
+      </g>
+    </g>
+
+    <!-- Bottom domain URL -->
+    <g transform="translate(2, 468)">
+      <text x="0" y="0" font-family="'Segoe UI', Consolas, monospace" font-size="18" font-weight="600" fill="#4f7c6d" letter-spacing="0.4">cleanlink.stack-base.com</text>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: Before -> After Workspace Showcase -->
+  <g transform="translate(604, 72)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="524" height="486" rx="26" fill="#ffffff" fill-opacity="0.94" stroke="#dde8e1" stroke-width="1.5"/>
+
+    <!-- Window top subtle header -->
+    <circle cx="28" cy="28" r="5" fill="#dce7e1"/>
+    <circle cx="46" cy="28" r="5" fill="#dce7e1"/>
+    <circle cx="64" cy="28" r="5" fill="#2ec4a5"/>
+    <text x="496" y="33" text-anchor="end" font-family="'Segoe UI', 'Microsoft JhengHei', sans-serif" font-size="12.5" font-weight="600" fill="#82948a" letter-spacing="0.8">LOCAL URL CLEANER</text>
+    <line x1="24" y1="50" x2="500" y2="50" stroke="#edf1ec" stroke-width="1.2"/>
+
+    <!-- Step 01: Raw URL -->
+    <g transform="translate(28, 70)">
+      <text x="0" y="14" font-family="'Segoe UI', 'Microsoft JhengHei', sans-serif" font-size="13.5" font-weight="700" fill="#8fa096" letter-spacing="0.8">01</text>
+      <text x="26" y="14" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="14.5" font-weight="700" fill="#46584f">原始分享連結</text>
+
+      <rect x="0" y="26" width="468" height="96" rx="15" fill="#fbfcf9" stroke="#e4e8df" stroke-width="1.4"/>
+      <text x="18" y="60" font-family="Consolas, 'Segoe UI', 'Microsoft JhengHei', monospace" font-size="17.5" font-weight="600" fill="#2d3530">shopee.tw/商品標題-i.123.456</text>
+
+      <!-- Highlighted tracking params with strikethrough -->
+      <rect x="16" y="74" width="286" height="32" rx="8" fill="#faece8" stroke="#f0d3cb" stroke-width="1"/>
+      <text x="26" y="96" font-family="Consolas, 'Segoe UI', monospace" font-size="15.5" font-weight="500" fill="#a25a49" text-decoration="line-through">?sp_atk=9f8a…&amp;utm_source=line</text>
+    </g>
+
+    <!-- Down Arrow + Sparkles -->
+    <g transform="translate(262, 224)">
+      <circle cx="0" cy="0" r="22" fill="#e5f7f0" stroke="#2ec4a5" stroke-width="1.6"/>
+      <path d="M0 -9 V9 M-7 2 L0 9 L7 2" fill="none" stroke="#138c74" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Sparkles -->
+      <path d="M46 -8 L49 -1 L56 2 L49 5 L46 12 L43 5 L36 2 L43 -1 Z" fill="#2ec4a5"/>
+      <path d="M-46 -12 L-44 -7 L-39 -5 L-44 -3 L-46 2 L-48 -3 L-53 -5 L-48 -7 Z" fill="#63d4bc"/>
+    </g>
+
+    <!-- Step 02: Clean URL -->
+    <g transform="translate(28, 254)">
+      <text x="0" y="14" font-family="'Segoe UI', 'Microsoft JhengHei', sans-serif" font-size="13.5" font-weight="700" fill="#159980" letter-spacing="0.8">02</text>
+      <text x="26" y="14" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="14.5" font-weight="700" fill="#1a473a">你的乾淨連結</text>
+      <rect x="394" y="-2" width="74" height="22" rx="11" fill="#ddf5eb"/>
+      <text x="431" y="13" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#14846d" letter-spacing="0.8">CLEAN</text>
+
+      <rect x="0" y="26" width="468" height="68" rx="15" fill="url(#card-mint)" stroke="#2ec4a5" stroke-width="2"/>
+      <circle cx="30" cy="60" r="11" fill="#2ec4a5"/>
+      <path d="M25 60 L28.5 63.5 L35.5 56" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="52" y="66" font-family="Consolas, 'Segoe UI', monospace" font-size="20" font-weight="700" fill="#16473a">shopee.tw/product/123/456</text>
+    </g>
+
+    <!-- Secondary functional preservation mini-example -->
+    <g transform="translate(28, 366)">
+      <rect x="0" y="0" width="468" height="44" rx="11" fill="#f7faf8" stroke="#e4ece7" stroke-width="1"/>
+      <text x="16" y="27" font-family="Consolas, 'Segoe UI', monospace" font-size="13.5" fill="#7c8e85">youtu.be/abc?si=…&amp;t=42</text>
+      <text x="200" y="27" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#159980">→</text>
+      <text x="224" y="27" font-family="Consolas, 'Segoe UI', monospace" font-size="14" font-weight="700" fill="#1a5e4d">youtu.be/abc?t=42</text>
+      <rect x="378" y="10" width="76" height="24" rx="7" fill="#e5f5ee"/>
+      <text x="416" y="26" text-anchor="middle" font-family="'Microsoft JhengHei', sans-serif" font-size="11.5" font-weight="600" fill="#2c6f5e">保留時間點</text>
+    </g>
+
+    <!-- Supported platforms strip -->
+    <text x="262" y="452" text-anchor="middle" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="13.5" font-weight="600" fill="#6f8378" letter-spacing="0.4">蝦皮 · momo · PChome · 酷澎 · Amazon · YouTube · IG · Threads</text>
+  </g>
+</svg>

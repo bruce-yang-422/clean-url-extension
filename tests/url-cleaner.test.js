@@ -49,6 +49,31 @@ const cases = [
   ["酷澎未知轉址與頁面類型保留", "https://www.tw.coupang.com/products/123?pageType=OTHER&pageValue=456&redirect=custom", "https://www.tw.coupang.com/products/123?pageType=OTHER&pageValue=456&redirect=custom", 0],
   ["酷澎非商品路徑不套用", "https://www.tw.coupang.com/products/123/other?pid=keep&src=keep", "https://www.tw.coupang.com/products/123/other?pid=keep&src=keep", 0],
   ["其他網站規格 ID 保留", "https://example.com/products/123?itemId=456&vendorItemId=789&pid=keep&src=keep", "https://example.com/products/123?itemId=456&vendorItemId=789&pid=keep&src=keep", 0],
+  ["新增通用追蹤參數", "https://example.com/?id=1&rdt_cid=a&ScCid=b&tblci=c&dicbo=d&ck_subscriber_id=e&vgo_ee=f&hsCtaTracking=g&ef_id=h&s_kwcid=i&ranMID=j&ranEAID=k&ranSiteID=l", "https://example.com/?id=1", 12],
+  ["momo 手機版商品清理來源並保留品號", "https://m.momoshop.com.tw/goods.momo?i_code=123456&osm=Ad07&mdiv=100&oid=1_3&cid=index", "https://m.momoshop.com.tw/goods.momo?i_code=123456", 4],
+  ["momo 手機版缺少品號不套用商品規則", "https://m.momoshop.com.tw/goods.momo?osm=Ad07&mdiv=100", "https://m.momoshop.com.tw/goods.momo?osm=Ad07&mdiv=100", 0],
+  ["eBay 商品縮短並保留規格", "https://www.ebay.com/itm/Sample-Item/123456789012?itmmeta=a&hash=item123&mkcid=1&var=456", "https://www.ebay.com/itm/123456789012?var=456", 3],
+  ["eBay 非商品路徑不移除 hash 且不縮短", "https://www.ebay.com/sch/i.html?_nkw=tea&hash=keep&mkcid=1", "https://www.ebay.com/sch/i.html?_nkw=tea&hash=keep", 1],
+  ["eBay 非數字商品 ID 不縮短", "https://www.ebay.com/itm/not-a-number?hash=keep", "https://www.ebay.com/itm/not-a-number?hash=keep", 0],
+  ["eBay 仿冒網域不套用", "https://www.ebay.com.example.com/itm/Sample/123456789012?mkcid=1&hash=keep", "https://www.ebay.com.example.com/itm/Sample/123456789012?mkcid=1&hash=keep", 0],
+  ["Amazon 愛爾蘭站與贊助參數清理", "https://www.amazon.ie/Sample/dp/B0ABCDEFGH?spLa=xyz&social_share=1&th=1", "https://www.amazon.ie/dp/B0ABCDEFGH?th=1", 2],
+  ["Amazon 搜尋頁保留商品頁專屬參數", "https://www.amazon.com/s?k=tea&spLa=keep&social_share=keep", "https://www.amazon.com/s?k=tea&spLa=keep&social_share=keep", 0],
+  ["Steam 移除導覽來源並保留語系", "https://store.steampowered.com/app/12345/Game/?snr=1_4_4__118&curator_clanid=99&l=tchinese", "https://store.steampowered.com/app/12345/Game/?l=tchinese", 2],
+  ["非 Steam 商店網域保留 snr", "https://steamcommunity.com/app/12345?snr=keep", "https://steamcommunity.com/app/12345?snr=keep", 0],
+  ["Medium 移除 source 並保留親友連結權杖 sk", "https://medium.com/@author/post-123?source=friends_link&sk=secret123", "https://medium.com/@author/post-123?sk=secret123", 1],
+  ["其他網站保留 source", "https://example.com/post?source=keep", "https://example.com/post?source=keep", 0],
+  ["Apple 服務移除活動追蹤並保留曲目與語系", "https://music.apple.com/tw/album/sample/123?i=456&l=en-GB&itscg=30200&itsct=music_box", "https://music.apple.com/tw/album/sample/123?i=456&l=en-GB", 2],
+  ["非指定 Apple 子網域保留 itscg", "https://www.apple.com/tw/?itscg=keep&itsct=keep", "https://www.apple.com/tw/?itscg=keep&itsct=keep", 0],
+  ["Netflix 影片頁含語系前綴移除追蹤參數", "https://www.netflix.com/tw/title/80057281?trackId=14170286&tctx=0%2C0%2Cabc", "https://www.netflix.com/tw/title/80057281", 2],
+  ["Netflix 非影片頁保留預覽與參數", "https://www.netflix.com/browse?jbv=80057281&trackId=keep", "https://www.netflix.com/browse?jbv=80057281&trackId=keep", 0],
+  ["Substack 移除分享者參數", "https://sample.substack.com/p/hello?r=abc123&triedRedirect=true&sort=new", "https://sample.substack.com/p/hello?sort=new", 2],
+  ["其他網站保留 r 與 triedRedirect", "https://example.com/p/hello?r=keep&triedRedirect=true", "https://example.com/p/hello?r=keep&triedRedirect=true", 0],
+  ["Twitch 移除信件追蹤並保留時間戳", "https://www.twitch.tv/videos/12345?tt_medium=email&tt_content=vod&tt_email_id=9&t=01h02m03s", "https://www.twitch.tv/videos/12345?t=01h02m03s", 3],
+  ["其他網站保留 Twitch 參數", "https://example.com/videos/12345?tt_medium=keep&tt_content=keep", "https://example.com/videos/12345?tt_medium=keep&tt_content=keep", 0],
+  ["GitHub 移除通知來源並保留功能參數", "https://github.com/org/repo/issues/1?notification_referrer_id=NT_abc&w=1", "https://github.com/org/repo/issues/1?w=1", 1],
+  ["其他網站保留 notification_referrer_id", "https://example.com/issues/1?notification_referrer_id=keep", "https://example.com/issues/1?notification_referrer_id=keep", 0],
+  ["X i/web 貼文路徑移除 t", "https://x.com/i/web/status/123456?t=AbC&s=20", "https://x.com/i/web/status/123456", 2],
+  ["X 非貼文路徑保留 t", "https://x.com/search?q=tea&t=keep", "https://x.com/search?q=tea&t=keep", 0],
 ];
 
 for (const [name, input, expected, count] of cases) {
@@ -79,8 +104,8 @@ test("長網址完整保留", () => {
 });
 
 test("所有支援簽章保護一般網址與網站專屬路徑", () => {
-  for (const name of ["X-Amz-Signature", "X-Goog-Signature", "Signature", "sig"]) {
-    for (const base of ["https://example.com/", "https://shopee.tw/title-i.123.456", "https://www.momoshop.com.tw/product/123", "https://www.tw.coupang.com/products/title-123"]) {
+  for (const name of ["X-Amz-Signature", "X-Goog-Signature", "X-Oss-Signature", "q-signature", "Signature", "sig"]) {
+    for (const base of ["https://example.com/", "https://shopee.tw/title-i.123.456", "https://www.momoshop.com.tw/product/123", "https://www.tw.coupang.com/products/title-123", "https://www.ebay.com/itm/title/123456789012"]) {
       const input = `${base}?utm_source=test&${name}=synthetic`;
       assert.deepEqual(cleanUrl(input), { originalUrl: input, cleanedUrl: input, removedCount: 0, signed: true });
     }

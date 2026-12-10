@@ -5,7 +5,9 @@ import { resolve, join, dirname, relative, sep } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const output = join(root, "web-dist");
 const files = ["index.html", "privacy.html", "web.css", "web.js", "url-cleaner.js", "share-target.js", "sw.js", "manifest.webmanifest", ".nojekyll", "CNAME",
-  "icons/icon-32.png", "icons/icon-128.png", "icons/apple-touch-icon.png", "icons/pwa-192.png", "icons/pwa-512.png"];
+  "og-image.jpg", "robots.txt", "sitemap.xml", "llms.txt",
+  "icons/icon-32.png", "icons/icon-128.png", "icons/apple-touch-icon.png", "icons/pwa-192.png", "icons/pwa-512.png",
+  "store-assets/chrome-web-store-badge.png"];
 try { assert.ok(!(await lstat(output)).isSymbolicLink(), "Refusing linked output directory"); }
 catch (error) { if (error.code !== "ENOENT") throw error; }
 await mkdir(output, { recursive: true });

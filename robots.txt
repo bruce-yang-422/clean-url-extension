@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# 明確允許搜尋引擎與生成式引擎檢索
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://cleanlink.stack-base.com/sitemap.xml

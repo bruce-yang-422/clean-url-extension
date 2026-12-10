@@ -28,6 +28,8 @@ nav { display: flex; align-items: center; gap: 26px; font-size: 12px; color: #5c
 h1 { margin: 18px 0 15px; font-size: clamp(30px, 4.2vw, 46px); font-weight: 750; letter-spacing: -1.8px; line-height: 1.4; }
 h1 > span { color: #159980; }
 .intro > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.store-cta { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 12px; color: #185746; font-size: 12px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; vertical-align: middle; }
+.store-cta img { display: block; }
 .mobile-break { display: none; }
 /* 桌面使用雙欄清理區；min-width: 0 避免長網址撐開欄位。 */
 .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 28px; border: 1px solid #e5e9df; border-radius: 22px; background: #ffffffba; box-shadow: 0 12px 48px #2d353008, 0 2px 8px #2d353004; }
@@ -62,12 +64,35 @@ h2 { margin: 0 0 6px; font-size: 15px; letter-spacing: -.2px; }
 .about p { margin: 0; font-size: 11px; color: #8a978e; line-height: 1.8; }
 .site-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .site-list li { padding: 6px 10px; border: 1px solid #e6e8de; border-radius: 7px; color: #6e7d72; background: #fffef7; font-size: 10px; }
+/* GEO／SEO 說明卡片、清理前後對照表與常見問題。 */
+.reference { border-top: 1px solid var(--line); }
+.reference > summary { width: fit-content; margin-inline: auto; padding: 12px 0; cursor: pointer; color: #54655a; font-size: 12px; }
+.reference > summary::-webkit-details-marker { display: revert; }
+.guide, .examples, .faq { padding: 28px 0; border-top: 1px solid var(--line); }
+.section-head { max-width: 64ch; margin: 0 auto 18px; text-align: center; }
+.section-head p { margin: 0; color: #718176; font-size: 12.5px; line-height: 1.85; }
+.section-head a, .guide-card a { color: #12846e; text-decoration: underline; text-underline-offset: 3px; }
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.guide-card { padding: 18px; border: 1px solid #e6eae1; border-radius: 14px; background: #ffffffa8; }
+.guide-card h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.guide-card p { margin: 0; font-size: 11.5px; color: #6c7c71; line-height: 1.85; overflow-wrap: anywhere; }
+.guide code, .examples code, .faq code { padding: 1px 5px; border-radius: 5px; background: #f1f5f1; color: #2b5446; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; word-break: break-word; }
+.table-wrap { border: 1px solid #e6eae1; border-radius: 14px; background: #ffffffba; overflow: hidden; }
+.example-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.example-table th, .example-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #edf0e8; overflow-wrap: anywhere; }
+.example-table thead th { background: #f6faf7; color: #5b6d62; font-size: 11px; font-weight: 650; }
+.example-table tbody tr:last-child th, .example-table tbody tr:last-child td { border-bottom: 0; }
+.example-table tbody th { width: 170px; font-weight: 650; color: var(--ink); white-space: nowrap; }
+.example-table .clean-code { background: var(--mint-soft); color: #185746; font-weight: 600; }
+.faq { padding-bottom: 8px; }
+.faq .notes { border-bottom: 0; }
+.faq .notes:last-of-type { border-bottom: 1px solid var(--line); }
 .notes { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12px; }
-.notes summary { display: flex; justify-content: space-between; padding: 18px 0; list-style: none; cursor: pointer; color: #6c7b70; }
+.notes summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; list-style: none; cursor: pointer; color: #54655a; font-weight: 600; }
 summary::-webkit-details-marker { display: none; }
-.notes summary span { color: #9eaaa0; }
+.notes summary span { color: #9eaaa0; flex-shrink: 0; transition: transform .15s; }
 .notes[open] summary span { transform: rotate(45deg); }
-.notes > div { padding: 0 0 12px; color: #809084; font-size: 11px; line-height: 1.9; }
+.notes > div { padding: 0 0 14px; color: #728276; font-size: 11.5px; line-height: 1.9; }
 .notes a { color: #12846e; text-decoration: underline; text-underline-offset: 3px; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0 30px; color: #919d94; font-size: 10px; }
 .site-footer > div { display: flex; gap: 22px; }
@@ -96,7 +121,6 @@ dialog .dialog-note { font-size: 11px; }
 @media (max-width: 700px) {
   .site-header, main, .site-footer { width: min(520px, calc(100% - 32px)); }
   .site-header { padding-block: 12px; }
-  .extension-link { display: none; }
   .brand { font-size: 17px; }
   .brand img { width: 36px; height: 36px; }
   .button-outline { padding: 9px 11px; font-size: 11px; }
@@ -116,6 +140,14 @@ dialog .dialog-note { font-size: 11px; }
   .feedback { margin-top: -9px; }
   .trust-row { gap: 10px 17px; margin-bottom: 28px; font-size: 9px; }
   .about { align-items: flex-start; padding-block: 22px; }
+  .guide, .examples, .faq { padding-block: 22px; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .example-table thead { display: none; }
+  .example-table, .example-table tbody, .example-table tr, .example-table th, .example-table td { display: block; width: 100%; }
+  .example-table tr { padding: 12px 14px; border-bottom: 1px solid #edf0e8; }
+  .example-table tr:last-child { border-bottom: 0; }
+  .example-table th, .example-table td { padding: 3px 0; border-bottom: 0; white-space: normal; }
+  .example-table tbody th { width: auto; margin-bottom: 4px; font-size: 12px; }
   .site-footer { align-items: flex-start; font-size: 9px; }
   .site-footer > div { gap: 15px; }
 }

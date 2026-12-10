@@ -1,0 +1,47 @@
+# Clean URL｜乾淨連結
+
+> Clean URL（乾淨連結）是一款免費、MIT 開源、100% 在使用者裝置本機運作的網址清理工具，提供可離線安裝的網頁版（PWA）與 Chrome／Edge 瀏覽器擴充功能。可一鍵移除 UTM 等跨站追蹤參數，並針對台灣電商、國際購物網站與主流社群平台自動整理並縮短分享連結，同時保留功能性參數與雲端簽章網址。
+
+## 產品重點
+
+- **官方網頁版（PWA）**：https://cleanlink.stack-base.com/
+- **Chrome／Edge 擴充功能**：https://chromewebstore.google.com/detail/clean-url%EF%BD%9C%E4%B9%BE%E6%B7%A8%E9%80%A3%E7%B5%90/ecfnblelamnokaknaepkjbhbckmakkka
+- **原始碼（MIT License）**：https://github.com/bruce-yang-422/clean-url-extension
+- **隱私權政策**：https://cleanlink.stack-base.com/privacy.html
+- **運作方式**：100% 本機 JavaScript 規則引擎，無後端伺服器、不傳送網址、不記錄歷史紀錄、無 Cookie、無第三方分析套件。
+- **介面語言**：網頁版為繁體中文；Chrome／Edge 擴充功能支援 7 種語言（繁體中文、簡體中文、英文、日文、韓文、西班牙文、法文）。
+
+## 支援清理的追蹤參數與網站規則
+
+### 通用跨站規則（所有 HTTP／HTTPS 網站）
+- **UTM 與廣告點擊 ID**：`utm_*`、`gclid`、`gbraid`、`wbraid`、`dclid`、`gclsrc`、`gad_source`、`gad_campaignid`、`fbclid`、`msclkid`、`ttclid`、`twclid`、`igshid`、`yclid`、`ysclid`、`li_fat_id`、`epik`、`irclickid`、`rdt_cid`、`sccid`、`tblci`、`dicbo`、`srsltid` 等。
+- **電子報、分析與聯盟行銷**：`_ga`、`_gl`、`mtm_*`、`pk_*`、`piwik_*`、`s_cid`、`s_kwcid`、`ef_id`、`mc_cid`、`mc_eid`、`mkt_tok`、`_hsenc`、`_hsmi`、`hsa_*`、`hsctatracking`、`ck_subscriber_id`、`vgo_ee`、`cjevent`、`sscid`、`ranmid`、`raneaid`、`ransiteid`、`_branch_*`、`adjust_*` 等。
+- **LINE 使用者 ID**：`line_uid` 與符合 LINE 使用者 ID 格式（`U` + 32 位十六進位）的 `luid`。
+- **文字醒目標示片段**：移除 `#:~:text=…`，同時保留前方的一般頁面錨點（如 `#intro`）。
+
+### 電商與購物平台專屬規則
+- **蝦皮購物（shopee.tw）**：商品頁縮短為 `/product/賣場ID/商品ID`，分類縮短為 `/c-cat.分類ID`；移除 `sp_atk`、`xptdk`、`publish_id`、`uls_trackid`、`incoming_source`、`smtt`、`deep_and_web`、`image_ids`、純規格預選 `extraParams` 與商品廣告參數。
+- **momo 購物網（momoshop.com.tw、m.momoshop.com.tw）**：商品頁（含新版、TP 商店、舊版與手機版 `/goods.momo`）移除已知格式的廣告與站內導流版位；保留品號 `i_code`、活動代碼 `lpn`、品牌搜尋條件與購物台品號。
+- **PChome 24h（24h.pchome.com.tw）**：商品頁 `/prod/…` 移除全部查詢參數。
+- **酷澎（tw.coupang.com）**：商品頁縮短為 `/products/商品ID`，移除規格、賣家與搜尋歸因參數。
+- **Amazon（含 .com、.co.jp、.co.uk、.ie 等多國站）**：商品頁縮短為 `/dp/商品編號`，移除 `ref`、`pd_rd_*`、`pf_rd_*`、`tag`、`spLa`、`social_share` 等；保留規格 `th`、`psc`。
+- **eBay（多國站）**：商品頁縮短為 `/itm/商品編號`，移除 `itmmeta`、`itmprp`、`amdata`、`mkcid`、`trksid`、`hash` 等；保留規格 `var` 與搜尋條件 `_nkw`。
+- **博客來／樂天（台灣・日本）／Yahoo 購物／AliExpress／淘寶／天貓**：移除各自站內版位與聯盟追蹤參數，保留商品與規格識別碼。
+
+### 社群、影音與內容平台專屬規則
+- **YouTube／Spotify**：移除 `si`、`pp`、`feature` 等，保留時間點 `t`、播放清單 `list` 與播放情境。
+- **Facebook／Instagram／Threads／X（Twitter）／TikTok／Reddit／LinkedIn／Bilibili**：移除分享追蹤與通知參數（如 `mibextid`、`__cft__`、`notif_id`、`igsh`、`xmt`、`slof`、`s`、`t`、`share_id`、`trk*`、`rcm`、`spm_id_from`、`vd_source`），保留留言、圖片索引與分頁等核心參數。
+- **Google 搜尋**：移除 `ved`、`ei`、`sei`、`sca_esv`、`oq`、`pq`、`gs_lp` 等，保留 `q`、`tbm`、`udm`。
+- **Steam／Medium／Substack／Twitch／Apple 服務／Netflix／GitHub**：移除 `snr`、`source`（保留 Medium 親友權杖 `sk`）、`r`、`tt_medium`、`itscg`/`itsct`（保留曲目 `i` 與語系 `l`）、`trackId`/`tctx`（保留 Netflix `jbv`）、`notification_referrer_id`。
+
+## 保留原則與限制
+
+- 保留剩餘功能參數的原始順序、重複值與百分比編碼，不重新序列化整段網址。
+- 偵測到 `X-Amz-Signature`、`X-Goog-Signature`、`X-Oss-Signature`、`q-signature`、`Signature` 或 `sig` 簽章參數時，保留整條網址不動（PChome 商品頁除外）。
+- 僅處理 HTTP／HTTPS 網址；不展開短網址、不追蹤轉址、不修改目前瀏覽分頁。
+
+## 常見問答
+
+- **Clean URL 會收集或上傳我貼上的網址嗎？** 不會。所有清理與複製都在裝置本機記憶體內完成，不發送遠端請求，也不寫入 localStorage 或歷史紀錄。
+- **可以離線使用嗎？** 可以。首次連線開啟網頁版並安裝 PWA 後即可離線清理；Android 裝置安裝後還可從其他 App 的系統分享選單直接傳入網址。
+- **網頁版和 Chrome 擴充功能有什麼差別？** 兩者共用完全相同的清理規則引擎（`url-cleaner.js`）；擴充功能額外提供工具列一鍵清理、網頁與連結右鍵選單直接複製，以及 7 種介面語言。

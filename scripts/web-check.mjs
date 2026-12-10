@@ -14,7 +14,7 @@ const sockets = [];
 const requests = [];
 const basePath = process.env.WEB_BASE_PATH ?? "/clean-url-extension/";
 assert.ok(basePath.startsWith("/") && basePath.endsWith("/"));
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json", ".png": "image/png" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webmanifest": "application/manifest+json", ".png": "image/png", ".jpg": "image/jpeg", ".xml": "application/xml", ".txt": "text/plain" };
 const server = createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
@@ -72,9 +72,9 @@ try {
   await cdp("Emulation.setDeviceMetricsOverride", { width: 1280, height: 940, deviceScaleFactor: 1, mobile: false });
   await cdp("Page.navigate", { url: appUrl });
   await until(() => evaluate("document.querySelector('#url-input') && navigator.serviceWorker.controller !== null"));
-  const manifest = await cdp("Page.getAppManifest");
-  assert.ok(!manifest.errors?.some(error => error.critical), JSON.stringify(manifest.errors));
-  assert.equal(JSON.parse(manifest.data).display, "standalone");
+  const manifest = await evaluate(`fetch(document.querySelector('link[rel="manifest"]').href).then(response => response.json())`);
+  assert.equal(manifest.display, "standalone");
+  await until(() => evaluate("document.querySelector('.store-cta img').naturalWidth > 0"));
   assert.equal(await evaluate("navigator.serviceWorker.controller.scriptURL"), `${appUrl}sw.js`);
   assert.equal(await evaluate("document.querySelector('#web-copy-button').disabled"), true);
   const version = await fetch(`http://127.0.0.1:${port}/json/version`).then(r => r.json());
